@@ -1,4 +1,4 @@
-File Format with Checksum every 4B slightly modified?
+File Format with a padding every 4 bytes slightly modified?
 
 ```
 HEADER [4B] (BBS ):
