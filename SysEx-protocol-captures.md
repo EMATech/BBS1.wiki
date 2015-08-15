@@ -1,4 +1,8 @@
-Normal mode init
+These are SySex messages captures between the BBS1 and Peterson's application.
+
+This is the basis for the protocol's reverse engineering.
+
+## Normal mode init
 
 ```
 -> F0 00 40 70 01 02 00 20 00 00 00 00 F7
@@ -21,7 +25,7 @@ Normal mode init
 <- F0 00 40 70 01 02 19 7F 7F 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7
 ```
 
-Firmware update mode init
+## Firmware update mode init
 
 ```
 -> F0 00 40 70 01 02 00 20 00 00 00 00 F7
@@ -34,13 +38,13 @@ Firmware update mode init
 <- F0 00 40 70 01 03 00 14 00 00 00 00 01 00 00 00 00 F7
 ```
 
-Firmware update cmd 0
+## Firmware update cmd 0
 
 ```
 -> F0 00 40 70 01 02 00 03 00 00 00 00 00 00 00 2D 0B 21 0F 71 54 F7
 ```
 
-Firmware tx
+## Firmware tx
 
 ```
 -> F0 00 40 70 01 02 23 01 00 [ADDR 00-23] 00 00 [DATA] F7
@@ -48,49 +52,55 @@ Firmware tx
 -> F0 00 40 70 01 02 14 01 7F 7F 00 00 [CHECKSUM?] F7
 ```
 
-Firmware ack
+## Firmware ack
 
 ```
 <- F0 00 40 70 01 03 00 02 7F 7F 00 00 F7
 ```
 
-Firmware update cmd 1
+## Firmware update cmd 1
+
 ```
 -> F0 00 40 70 01 02 00 03 00 00 00 00 00 [N] 00 2D 0A 7B 78 5A 28 F7
 [loop until finished]
 ```
 
-Clear Tempo map memory
+## Clear Tempo map memory
 
 ```
 -> f0 00 40 70 01 02 00 24 00 00 00 00 f7
 ```
 
-Tempo map transfer init
+## Tempo map transfer init
 
 ```
 -> f0 00 40 70 01 02 00 18 00 00 00 00 00 00 00 00 0d 5e 4c 7c 61 f7
                                                    [SIZEOF ?     ]
 ```
 
-Tempo map transfer blob
+## Tempo map transfer blob
+
 ```
                                                     Data start
 -> f0 00 40 70 01 02 23 19 00 [ADDR 00-07] 00 00 00 42 42 53 02 08 6c 00 09 00 00 00 00 0c 00 00 42 6c 75 65 00 65 79 65 73 00 00 00 00 00 00 00 00 00 00 f7
                                                [BBS]^^^^^^^^                    [Tempo?]^^       ^^^^^^^^^^^    ^^^^^^^^^^^[NAME 4B CHUNKS]
 ```
 
-Loop :
+## Loop :
+
 11B after name
-00 No
-08 Yes
+
+- 00 No
+- 08 Yes
 
 Count in:
-Byte after loop
-00 No
-01-08 Number (Test with more!)
 
-Tempo coding : ?
+Byte after loop
+
+- 00 No
+- 01-08 Number (Test with more!)
+
+## Tempo coding : ?
 
 Last blob
 
@@ -99,13 +109,14 @@ Last blob
                [LAST]^
 ```
 
-Tempo map transfer complete (sent 2 times)
+## Tempo map transfer complete (sent 2 times)
 
 ```
 -> f0 00 40 70 01 03 00 04 7f 7f 00 00 f7
 ```
 
-Tempo map transfer ack
+## Tempo map transfer ack
+
 ```
 <- f0 00 40 70 01 03 00 04 7f 7f 00 00 f7
 ```
